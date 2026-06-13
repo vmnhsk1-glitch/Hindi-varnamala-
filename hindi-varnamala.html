@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>हिंदी वर्णमाला</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FFF8F0;
+    --primary: #FF6B35;
+    --secondary: #FFD700;
+    --accent1: #7BC67E;
+    --accent2: #6EC6E8;
+    --accent3: #C77DFF;
+    --accent4: #FF8FAB;
+    --dark: #2D2D2D;
+  }
+
+  body {
+    font-family: 'Baloo 2', cursive;
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Floating stars background */
+  .bg-stars {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: floatStar 6s infinite ease-in-out;
+    opacity: 0.35;
+  }
+
+  @keyframes floatStar {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(15deg); }
+  }
+
+  /* Header */
+  header {
+    position: relative; z-index: 10;
+    text-align: center;
+    padding: 28px 16px 12px;
+    background: linear-gradient(135deg, #FF6B35, #FF8FAB, #FFD700);
+    border-radius: 0 0 40px 40px;
+    box-shadow: 0 6px 24px rgba(255,107,53,0.3);
+  }
+
+  .header-title {
+    font-size: clamp(2.2rem, 7vw, 3.8rem);
+    font-weight: 800;
+    color: white;
+    text-shadow: 3px 4px 0px rgba(0,0,0,0.15);
+    letter-spacing: 2px;
+    line-height: 1.1;
+  }
+
+  .header-sub {
+    font-size: clamp(1rem, 3.5vw, 1.5rem);
+    color: rgba(255,255,255,0.92);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* Tab bar */
+  .tabs {
+    position: relative; z-index: 10;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 18px 12px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 10px 20px;
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    font-weight: 700;
+    border: 3px solid transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: white;
+    color: var(--dark);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--dark);
+    transform: scale(1.07);
+    box-shadow: 4px 4px 0 var(--dark);
+  }
+
+  .tab-btn:hover:not(.active) {
+    transform: scale(1.04);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  }
+
+  /* Grid */
+  .section {
+    display: none;
+    position: relative; z-index: 5;
+    padding: 0 12px 40px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .letters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 14px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Letter card */
+  .letter-card {
+    background: white;
+    border-radius: 20px;
+    padding: 14px 8px 10px;
+    text-align: center;
+    cursor: pointer;
+    border: 3px solid transparent;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .letter-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 6px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .letter-card:hover {
+    transform: translateY(-6px) scale(1.06);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  }
+
+  .letter-card:active {
+    transform: scale(0.94);
+  }
+
+  .letter-card.bounce {
+    animation: bounceCard 0.45s cubic-bezier(.36,.07,.19,.97);
+  }
+
+  @keyframes bounceCard {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.22) rotate(-4deg); }
+    60%  { transform: scale(0.95) rotate(3deg); }
+    80%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  .letter-char {
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1;
+    display: block;
+  }
+
+  .letter-word {
+    font-size: clamp(0.6rem, 1.8vw, 0.78rem);
+    font-weight: 600;
+    margin-top: 5px;
+    color: #555;
+    line-height: 1.3;
+  }
+
+  .letter-emoji {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    display: block;
+    margin-top: 3px;
+  }
+
+  /* Color palette for cards - cycling */
+  .c0 { border-color: #FF6B35; } .c0::before { background: #FF6B35; } .c0 .letter-char { color: #FF6B35; }
+  .c1 { border-color: #FFD700; } .c1::before { background: #FFD700; } .c1 .letter-char { color: #d4a800; }
+  .c2 { border-color: #7BC67E; } .c2::before { background: #7BC67E; } .c2 .letter-char { color: #4a9e4e; }
+  .c3 { border-color: #6EC6E8; } .c3::before { background: #6EC6E8; } .c3 .letter-char { color: #2196b0; }
+  .c4 { border-color: #C77DFF; } .c4::before { background: #C77DFF; } .c4 .letter-char { color: #9b40e0; }
+  .c5 { border-color: #FF8FAB; } .c5::before { background: #FF8FAB; } .c5 .letter-char { color: #e0457a; }
+
+  /* Big letter popup */
+  .popup-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease;
+  }
+  .popup-overlay.show { display: flex; }
+
+  .popup-box {
+    background: white;
+    border-radius: 32px;
+    padding: 40px 48px;
+    text-align: center;
+    max-width: 340px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .popup-char {
+    font-size: 7rem;
+    font-weight: 800;
+    line-height: 1;
+    display: block;
+  }
+
+  .popup-emoji { font-size: 3.5rem; margin: 10px 0; display: block; }
+  .popup-word {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-top: 6px;
+  }
+
+  .popup-close {
+    position: absolute; top: 14px; right: 18px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    background: none; border: none;
+    color: #aaa;
+    transition: color 0.2s, transform 0.2s;
+  }
+  .popup-close:hover { color: var(--primary); transform: rotate(90deg); }
+
+  .popup-speak {
+    margin-top: 18px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #c04a1a;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: flex; align-items: center; gap: 8px; margin: 18px auto 0;
+  }
+  .popup-speak:active { transform: translateY(3px); box-shadow: 0 1px 0 #c04a1a; }
+
+  /* Confetti burst */
+  .confetti-container {
+    position: fixed; inset: 0; pointer-events: none; z-index: 200;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confettiFall 1.2s ease-in forwards;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 1rem;
+    color: #bbb;
+    position: relative; z-index: 5;
+  }
+
+  @media (max-width: 480px) {
+    .letters-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px; }
+    .popup-box { padding: 28px 24px; }
+    .popup-char { font-size: 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background decoration -->
+<div class="bg-stars" id="bgStars"></div>
+
+<!-- Header -->
+<header>
+  <div class="header-title">हिंदी वर्णमाला</div>
+  <div class="header-sub">🎉 सीखो • खेलो • बढ़ो 🎉</div>
+</header>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('swar')">🔤 स्वर</button>
+  <button class="tab-btn" onclick="showTab('vyanjan')">🔡 व्यंजन</button>
+  <button class="tab-btn" onclick="showTab('matra')">✨ मात्राएँ</button>
+</div>
+
+<!-- स्वर Section -->
+<div class="section active" id="sec-swar">
+  <div class="section-label">🌟 स्वर (Vowels) 🌟</div>
+  <div class="letters-grid" id="grid-swar"></div>
+</div>
+
+<!-- व्यंजन Section -->
+<div class="section" id="sec-vyanjan">
+  <div class="section-label">🌈 व्यंजन (Consonants) 🌈</div>
+  <div class="letters-grid" id="grid-vyanjan"></div>
+</div>
+
+<!-- मात्राएँ Section -->
+<div class="section" id="sec-matra">
+  <div class="section-label">💫 मात्राएँ (Matras) 💫</div>
+  <div class="letters-grid" id="grid-matra"></div>
+</div>
+
+<!-- Popup -->
+<div class="popup-overlay" id="popup" onclick="closePopupOutside(event)">
+  <div class="popup-box" id="popupBox">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <span class="popup-char" id="popupChar"></span>
+    <span class="popup-emoji" id="popupEmoji"></span>
+    <div class="popup-word" id="popupWord"></div>
+    <button class="popup-speak" onclick="speakLetter()" id="speakBtn">
+      🔊 सुनो
+    </button>
+  </div>
+</div>
+
+<!-- Confetti -->
+<div class="confetti-container" id="confetti"></div>
+
+<footer>🌸 हर अक्षर एक नई दुनिया है 🌸</footer>
+
+<script>
+// ─── Data ────────────────────────────────────────────────────────────────────
+
+const swar = [
+  { char: 'अ', word: 'अनार', emoji: '🍎' },
+  { char: 'आ', word: 'आम', emoji: '🥭' },
+  { char: 'इ', word: 'इमली', emoji: '🌿' },
+  { char: 'ई', word: 'ईख', emoji: '🌾' },
+  { char: 'उ', word: 'उल्लू', emoji: '🦉' },
+  { char: 'ऊ', word: 'ऊँट', emoji: '🐫' },
+  { char: 'ऋ', word: 'ऋषि', emoji: '🧘' },
+  { char: 'ए', word: 'एड़ी', emoji: '👣' },
+  { char: 'ऐ', word: 'ऐनक', emoji: '👓' },
+  { char: 'ओ', word: 'ओखली', emoji: '🥣' },
+  { char: 'औ', word: 'औज़ार', emoji: '🔧' },
+  { char: 'अं', word: 'अंगूर', emoji: '🍇' },
+  { char: 'अः', word: 'अः', emoji: '✨' },
+];
+
+const vyanjan = [
+  { char: 'क', word: 'कबूतर', emoji: '🕊️' },
+  { char: 'ख', word: 'खरगोश', emoji: '🐇' },
+  { char: 'ग', word: 'गाय', emoji: '🐄' },
+  { char: 'घ', word: 'घड़ी', emoji: '⏰' },
+  { char: 'ङ', word: 'ङ', emoji: '🌀' },
+  { char: 'च', word: 'चाँद', emoji: '🌙' },
+  { char: 'छ', word: 'छाता', emoji: '☂️' },
+  { char: 'ज', word: 'जंगल', emoji: '🌳' },
+  { char: 'झ', word: 'झंडा', emoji: '🚩' },
+  { char: 'ञ', word: 'ञ', emoji: '🌀' },
+  { char: 'ट', word: 'टमाटर', emoji: '🍅' },
+  { char: 'ठ', word: 'ठंडा', emoji: '❄️' },
+  { char: 'ड', word: 'डमरू', emoji: '🥁' },
+  { char: 'ढ', word: 'ढोल', emoji: '🪘' },
+  { char: 'ण', word: 'ण', emoji: '🌀' },
+  { char: 'त', word: 'तितली', emoji: '🦋' },
+  { char: 'थ', word: 'थाली', emoji: '🍽️' },
+  { char: 'द', word: 'दवाई', emoji: '💊' },
+  { char: 'ध', word: 'धनुष', emoji: '🏹' },
+  { char: 'न', word: 'नल', emoji: '🚿' },
+  { char: 'प', word: 'पतंग', emoji: '🪁' },
+  { char: 'फ', word: 'फूल', emoji: '🌸' },
+  { char: 'ब', word: 'बकरी', emoji: '🐐' },
+  { char: 'भ', word: 'भालू', emoji: '🐻' },
+  { char: 'म', word: 'मछली', emoji: '🐟' },
+  { char: 'य', word: 'यक', emoji: '🦬' },
+  { char: 'र', word: 'रेलगाड़ी', emoji: '🚂' },
+  { char: 'ल', word: 'लड्डू', emoji: '🍮' },
+  { char: 'व', word: 'वानर', emoji: '🐒' },
+  { char: 'श', word: 'शेर', emoji: '🦁' },
+  { char: 'ष', word: 'षट्कोण', emoji: '⬡' },
+  { char: 'स', word: 'सूरज', emoji: '☀️' },
+  { char: 'ह', word: 'हाथी', emoji: '🐘' },
+  { char: 'क्ष', word: 'क्षत्रिय', emoji: '⚔️' },
+  { char: 'त्र', word: 'त्रिशूल', emoji: '🔱' },
+  { char: 'ज्ञ', word: 'ज्ञान', emoji: '📚' },
+];
+
+const matra = [
+  { char: 'ा', word: 'आ की मात्रा', emoji: '🥭', example: 'काम' },
+  { char: 'ि', word: 'इ की मात्रा', emoji: '🌿', example: 'किला' },
+  { char: 'ी', word: 'ई की मात्रा', emoji: '🌾', example: 'नदी' },
+  { char: 'ु', word: 'उ की मात्रा', emoji: '🦉', example: 'कुत्ता' },
+  { char: 'ू', word: 'ऊ की मात्रा', emoji: '🐫', example: 'भूमि' },
+  { char: 'े', word: 'ए की मात्रा', emoji: '👣', example: 'केला' },
+  { char: 'ै', word: 'ऐ की मात्रा', emoji: '👓', example: 'पैसा' },
+  { char: 'ो', word: 'ओ की मात्रा', emoji: '🥣', example: 'मोर' },
+  { char: 'ौ', word: 'औ की मात्रा', emoji: '🔧', example: 'मौसम' },
+  { char: 'ृ', word: 'ऋ की मात्रा', emoji: '🧘', example: 'कृपा' },
+  { char: 'ं', word: 'अनुस्वार', emoji: '🍇', example: 'संगम' },
+  { char: 'ः', word: 'विसर्ग', emoji: '✨', example: 'दुःख' },
+  { char: '्', word: 'हलन्त', emoji: '🔡', example: 'विद्' },
+];
+
+// ─── Render ───────────────────────────────────────────────────────────────────
+
+function renderGrid(data, gridId) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  data.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = `letter-card c${i % 6}`;
+    const displayWord = item.example ? item.example : item.word;
+    card.innerHTML = `
+      <span class="letter-char">${item.char}</span>
+      <span class="letter-emoji">${item.emoji}</span>
+      <div class="letter-word">${item.word}</div>
+    `;
+    card.addEventListener('click', () => openPopup(item, i % 6));
+    grid.appendChild(card);
+  });
+}
+
+renderGrid(swar, 'grid-swar');
+renderGrid(vyanjan, 'grid-vyanjan');
+renderGrid(matra, 'grid-matra');
+
+// ─── Tabs ─────────────────────────────────────────────────────────────────────
+
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ─── Popup ────────────────────────────────────────────────────────────────────
+
+let currentSpeakText = '';
+
+function openPopup(item, colorIdx) {
+  const colors = ['#FF6B35','#d4a800','#4a9e4e','#2196b0','#9b40e0','#e0457a'];
+  const overlay = document.getElementById('popup');
+  const box = document.getElementById('popupBox');
+  
+  document.getElementById('popupChar').textContent = item.char;
+  document.getElementById('popupChar').style.color = colors[colorIdx];
+  document.getElementById('popupEmoji').textContent = item.emoji;
+  document.getElementById('popupWord').textContent = item.word + (item.example ? ' → ' + item.example : '');
+  
+  box.style.borderTop = `6px solid ${colors[colorIdx]}`;
+  currentSpeakText = item.char + '... ' + item.word;
+
+  overlay.classList.add('show');
+  
+  // Auto speak
+  setTimeout(() => speakLetter(), 400);
+  
+  // Confetti!
+  launchConfetti(colors[colorIdx]);
+}
+
+function closePopup() {
+  document.getElementById('popup').classList.remove('show');
+}
+
+function closePopupOutside(e) {
+  if (e.target.id === 'popup') closePopup();
+}
+
+// ─── Speech ───────────────────────────────────────────────────────────────────
+
+function speakLetter() {
+  if (!currentSpeakText) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(currentSpeakText);
+  utter.lang = 'hi-IN';
+  utter.rate = 0.8;
+  utter.pitch = 1.2;
+  
+  // Try to pick a Hindi voice
+  const voices = window.speechSynthesis.getVoices();
+  const hindi = voices.find(v => v.lang.startsWith('hi'));
+  if (hindi) utter.voice = hindi;
+  
+  window.speechSynthesis.speak(utter);
+  
+  // Button feedback
+  const btn = document.getElementById('speakBtn');
+  btn.style.background = '#4a9e4e';
+  setTimeout(() => btn.style.background = '', 800);
+}
+
+// Load voices when available
+window.speechSynthesis.onvoiceschanged = () => {};
+
+// ─── Confetti ─────────────────────────────────────────────────────────────────
+
+function launchConfetti(primaryColor) {
+  const container = document.getElementById('confetti');
+  container.innerHTML = '';
+  const colors = [primaryColor, '#FFD700', '#7BC67E', '#6EC6E8', '#C77DFF', '#FF8FAB', '#FF6B35'];
+  const shapes = ['●', '★', '♦', '▲', '◆'];
+  
+  for (let i = 0; i < 28; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.top = (Math.random() * 30 + 30) + 'vh';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    piece.style.animationDuration = (0.8 + Math.random() * 0.8) + 's';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.width = (8 + Math.random() * 10) + 'px';
+    piece.style.height = (8 + Math.random() * 10) + 'px';
+    container.appendChild(piece);
+  }
+  
+  setTimeout(() => container.innerHTML = '', 2000);
+}
+
+// ─── Background stars ─────────────────────────────────────────────────────────
+
+const starEmojis = ['⭐','🌟','✨','💫','🌸','🎈','🎀','🌺','🦋'];
+const bgStars = document.getElementById('bgStars');
+
+for (let i = 0; i < 18; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.textContent = starEmojis[Math.floor(Math.random() * starEmojis.length)];
+  star.style.left = Math.random() * 100 + 'vw';
+  star.style.top = Math.random() * 100 + 'vh';
+  star.style.animationDelay = Math.random() * 5 + 's';
+  star.style.animationDuration = (4 + Math.random() * 4) + 's';
+  bgStars.appendChild(star);
+}
+
+// ─── Card bounce on render ────────────────────────────────────────────────────
+
+document.querySelectorAll('.letter-card').forEach((card, i) => {
+  card.style.animationDelay = (i * 0.04) + 's';
+  card.style.opacity = '0';
+  card.style.animation = `fadeIn 0.4s ease ${i * 0.03}s forwards`;
+});
+</script>
+</body>
+</html>
